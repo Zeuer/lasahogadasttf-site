@@ -1,0 +1,97 @@
+/* Las Ahogadas · v2 · "Reserva tu evento": the trailita drives in when the page opens and drives off as it scrolls.
+   Cream paper, a street at the foot of the first screen, papel picado overhead. */
+.p-events .aviso{display:none!important}
+html.con-aviso .p-events .cab{--aviso-y:0px}
+.p-events .cab::before,.p-events .cab::after{opacity:1}
+
+/* ---------- first screen */
+.evh{--calle:clamp(84px,min(12vw,16svh),168px);--picado:clamp(64px,min(8vw,11svh),104px);position:relative;z-index:2;display:flex;flex-direction:column;min-height:max(100svh,620px);padding-top:calc(var(--cab-h) + var(--picado) + clamp(.5rem,3svh,2rem));overflow:hidden;isolation:isolate;background:radial-gradient(70% 60% at 76% 64%,#fff 0,rgba(255,255,255,0) 62%),var(--crema)}
+.evh__picado{position:absolute;left:-4%;right:-4%;top:calc(var(--cab-h) - 3px);height:var(--picado);z-index:1;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 8px 5px rgba(32,11,7,.16));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 264 104'%3E%3Cpath d='M0 6H264' stroke='%23200B07' stroke-width='2'/%3E%3Cg fill-rule='evenodd'%3E%3Cpath id='a' fill='%23E61E28' d='M4 6H76V78L67 90 58 78 49 90 40 78 31 90 22 78 13 90 4 78ZM40 28 53 44 40 60 27 44ZM18 15l6 7-6 7-6-7ZM62 15l6 7-6 7-6-7ZM18 56l6 7-6 7-6-7ZM62 56l6 7-6 7-6-7ZM36 12h8v6h-8ZM10 39l5 5-5 5-5-5ZM70 39l5 5-5 5-5-5Z'/%3E%3Cpath transform='translate(88 0)' fill='%23E6AC58' d='M4 6H76V78L67 90 58 78 49 90 40 78 31 90 22 78 13 90 4 78ZM40 28 53 44 40 60 27 44ZM18 15l6 7-6 7-6-7ZM62 15l6 7-6 7-6-7ZM18 56l6 7-6 7-6-7ZM62 56l6 7-6 7-6-7ZM36 12h8v6h-8ZM10 39l5 5-5 5-5-5ZM70 39l5 5-5 5-5-5Z'/%3E%3Cpath transform='translate(176 0)' fill='%23200B07' d='M4 6H76V78L67 90 58 78 49 90 40 78 31 90 22 78 13 90 4 78ZM40 28 53 44 40 60 27 44ZM18 15l6 7-6 7-6-7ZM62 15l6 7-6 7-6-7ZM18 56l6 7-6 7-6-7ZM62 56l6 7-6 7-6-7ZM36 12h8v6h-8ZM10 39l5 5-5 5-5-5ZM70 39l5 5-5 5-5-5Z'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--picado) * 2.5385) var(--picado) repeat-x}
+html:not(.calma) .evh__picado{animation:picado 6s ease-in-out infinite}
+@keyframes picado{0%,100%{transform:skewX(-1.5deg)}50%{transform:skewX(1.5deg)}}
+.evh__in{position:relative;z-index:3;width:100%;max-width:calc(var(--max) + var(--pad) * 2);margin-inline:auto;padding-inline:var(--pad)}
+.evh__t{max-width:min(46rem,47vw);margin:.45rem 0 0;font-size:clamp(2.7rem,min(5.5vw,9.4svh),5.4rem);line-height:.98;color:var(--rojo);text-shadow:0 3px 0 rgba(32,11,7,.08)}
+.evh__t span{display:inline-block}
+.evh__t .evh__t2{display:block;font-size:.8em;color:var(--tinta);text-shadow:none}
+.evh__sub{max-width:min(31rem,38vw);margin-top:clamp(.8rem,2.2svh,1.5rem)}
+.evh__cta{display:flex;flex-wrap:wrap;gap:.9rem 1.1rem;margin-top:clamp(1rem,2.6svh,1.6rem)}
+html.js:not(.calma) .evh [data-in]{opacity:0;transform:translateY(28px)}
+html.js.lista:not(.calma) .evh [data-in]{opacity:1;transform:none;transition:opacity .9s var(--e) calc(.15s + var(--i) * .09s),transform .9s var(--e) calc(.15s + var(--i) * .09s)}
+
+/* the street, and the trailita on it */
+.evh__calle{position:relative;z-index:2;flex:none;height:var(--calle);margin-top:auto;background:linear-gradient(#21150f,var(--negro) 70%);border-top:4px solid var(--oro)}
+.evh__calle::before{content:"";position:absolute;left:0;right:0;top:66%;height:clamp(4px,.5vw,7px);opacity:.85;background:repeating-linear-gradient(90deg,var(--oro) 0 clamp(34px,4.6vw,66px),transparent 0 clamp(68px,9.2vw,132px))}
+.evh__rotulo{position:absolute;left:var(--pad);top:14%;font-size:clamp(1rem,2vw,1.9rem);letter-spacing:.34em;color:var(--oro);opacity:.5;transform:skewX(-34deg) scaleY(.72);transform-origin:0 50%;white-space:nowrap}
+.evh .trailita{position:absolute;right:max(1.2vw,calc(50vw - var(--max) / 2 - 3.4rem));bottom:42%;width:min(52vw,calc((100svh - var(--cab-h) - var(--picado) - var(--calle) * .5) * 1.5),900px);z-index:4}
+.evh .trailita figcaption{right:auto;left:7%;bottom:auto;top:-.5rem;background:var(--rojo);color:#fff}
+
+/* ---------- how it works */
+.evs{margin-top:0;border-top:0;padding-top:clamp(3rem,6.5vw,5.6rem)}
+.evs::before{display:none}
+.evs__t{max-width:16em;margin-bottom:clamp(1.6rem,3.6vw,3rem);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.evs .evp__n{-webkit-text-stroke-color:var(--oro-3);opacity:.9}
+
+/* ---------- what it looks like */
+.evm{padding-top:clamp(3.4rem,7vw,6rem);padding-bottom:calc(var(--cut) + clamp(3.4rem,7vw,6rem));overflow:hidden}
+.evm__fondo{position:absolute;left:50%;top:50%;z-index:0;transform:translate(-50%,-58%) rotate(-4deg);font-size:clamp(4rem,13.5vw,13rem);font-weight:900;letter-spacing:.02em;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(230,172,88,.3);pointer-events:none;user-select:none}
+.evm__in{position:relative;z-index:1}
+.evm__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr) minmax(0,1fr);gap:clamp(.8rem,2.6vw,2.6rem);align-items:center}
+.evm__f{position:relative;margin:0}
+.evm__f .marco{display:block;aspect-ratio:5/4}
+.evm__v .marco{aspect-ratio:10/15}
+.evm__f .marco img,.evm__f .marco picture,.evm__f .marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evm__f .marco img{transition:transform 1.3s var(--e)}
+.evm__f:hover .marco img{transform:scale(1.06)}
+.evm__v video{cursor:pointer;background:var(--carbon)}
+.evm__f--1{margin-top:-12%}
+.evm__f--2{margin-top:16%}
+
+/* ---------- the form: it writes a WhatsApp message, nothing is sent to a server */
+.evf{padding-top:clamp(4.4rem,9vw,7.6rem)}
+.evf__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.6rem,4.6vw,4.8rem);align-items:start}
+.evf__txt{position:relative;display:grid;gap:1.05rem;align-content:start;justify-items:start}
+.evf__datos{display:grid;gap:.1rem;margin-top:.4rem;font-size:1.14rem;letter-spacing:.1em}
+.evf__datos li{display:flex;align-items:center;gap:.8em;min-height:46px}
+.evf__datos .ico{width:1.3em;height:1.3em;flex:none;color:var(--rojo)}
+.evf__datos a{display:inline-block;padding-block:.6rem}
+.evf__datos a:hover{color:var(--rojo-t)}
+.evf__d{position:relative;width:clamp(130px,15vw,210px);margin-top:.8rem;rotate:-10deg}
+.form{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.05rem 1.2rem;align-content:start;padding:clamp(1.5rem,3.6vw,3rem);background:var(--negro);color:var(--crema);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
+.form::before,.form::after{content:"";position:absolute;width:40px;height:40px;background:var(--oro)}
+.form::before{right:0;top:0;clip-path:polygon(0 0,100% 100%,0 100%)}
+.form::after{left:0;bottom:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.campo{display:grid;gap:.42rem;min-width:0}
+.campo--2{grid-column:1/-1}
+.campo label{font:800 .86rem/1.2 var(--f-c);letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.campo label small{font-weight:600;letter-spacing:.1em;opacity:.75}
+.campo input,.campo textarea{width:100%;min-height:52px;border:0;border-bottom:2px solid rgba(255,246,230,.38);border-radius:0;background:rgba(255,246,230,.07);padding:.7em .9em;font:500 1.05rem/1.35 var(--f-t);color:var(--crema);transition:border-color .2s,background-color .2s;-webkit-appearance:none;appearance:none}
+.campo textarea{resize:vertical;min-height:118px}
+.campo input::placeholder,.campo textarea::placeholder{color:rgba(255,246,230,.5)}
+.campo input:focus,.campo textarea:focus{outline:0;border-bottom-color:var(--oro);background:rgba(230,172,88,.15)}
+.campo input.mal,.campo textarea.mal{border-bottom-color:#FF6B73;background:rgba(230,30,40,.2)}
+.campo input[type="date"]{color-scheme:dark}
+.form__error{font-size:.98rem;letter-spacing:.1em;line-height:1.3;color:#FF9A9F}
+.form__error[hidden]{display:none}
+.form__pie{display:flex;flex-wrap:wrap;gap:.9rem 1.6rem;align-items:center;margin-top:.3rem}
+.btn--wa{--bg:#128C3F;--fg:#fff;--hv:#fff;--hf:#0C6B2E}
+.form__alt{font-size:1rem}
+.form__alt a{display:inline-block;padding-block:.7rem;font:800 1.08rem var(--f-c);letter-spacing:.1em;color:var(--oro);white-space:nowrap}
+
+@media (max-width:900px){
+.evh{min-height:0;padding-top:calc(var(--cab-h) + var(--picado) + .7rem)}
+.evh__t{max-width:none;font-size:clamp(2.6rem,11.4vw,4.6rem)}
+.evh__sub{max-width:34rem}
+.evh__calle{margin-top:clamp(13.5rem,56vw,25rem)}
+.evh .trailita{right:1vw;bottom:38%;width:min(98vw,640px)}
+.evm__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:1.2rem}
+.evm__v{grid-column:1/-1;order:-1;width:min(78%,360px);margin-inline:auto}
+.evm__f--1,.evm__f--2{margin-top:0}
+.evf__in{grid-template-columns:minmax(0,1fr)}
+.evf__d{display:none}
+}
+@media (max-width:520px){
+.form{grid-template-columns:minmax(0,1fr);padding:1.6rem 1.15rem 2.6rem}
+.evh__cta .btn{flex:1 1 100%}
+}
+@media print{.evh{min-height:0}.evh__picado{animation:none}}
